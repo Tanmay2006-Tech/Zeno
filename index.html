@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Zeno — Orbitly Support Intelligence</title>
+<meta name="description" content="Meet Maya, Arjun, Priya and Kai — Orbitly's AI support team. Real answers, real fast."/>
+<link rel="icon" type="image/svg+xml" href="logo.svg"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800;900&family=Inter:wght@400;500;600&family=Lora:ital,wght@1,400;1,500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#04050e;
+  --bg2:#07091a;
+  --card:#0c0f1e;
+  --card2:#101428;
+  --sur:#15192c;
+  --b1:rgba(255,255,255,0.055);
+  --b2:rgba(255,255,255,0.1);
+  --b3:rgba(255,255,255,0.17);
+  --vi:#7c3aed;
+  --vil:#a78bfa;
+  --vd:rgba(124,58,237,0.1);
+  --vg:rgba(124,58,237,0.32);
+  --cy:#06b6d4;
+  --cyl:#67e8f9;
+  --cd:rgba(6,182,212,0.09);
+  --gr:linear-gradient(135deg,#7c3aed 0%,#4f46e5 50%,#06b6d4 100%);
+  --gt:linear-gradient(135deg,#a78bfa 0%,#818cf8 45%,#67e8f9 100%);
+  --tx:#f1f5f9;--tm:#8892a4;--td:#404963;
+  --gn:#10b981;
+  --fd:'Sora',sans-serif;
+  --fb:'Inter',sans-serif;
+  --fi:'Lora',serif;
+  --fm:'JetBrains Mono',monospace;
+  --ease:cubic-bezier(0.16,1,0.3,1);
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--fb);background:var(--bg);color:var(--tx);overflow-x:hidden;cursor:none}
+@media(max-width:768px){body{cursor:auto}}
+
+/* ── CURSOR ── */
+#cur,#cur-t{position:fixed;border-radius:50%;pointer-events:none;top:0;left:0;will-change:transform}
+#cur{width:8px;height:8px;background:var(--vil);margin:-4px 0 0 -4px;z-index:9999;mix-blend-mode:difference}
+#cur-t{width:26px;height:26px;border:1px solid rgba(167,139,250,.35);margin:-13px 0 0 -13px;z-index:9998}
+@media(max-width:768px){#cur,#cur-t{display:none}}
+
+/* ── NOISE ── */
+.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.3;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.04'/%3E%3C/svg%3E")}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 2.5rem;border-bottom:1px solid transparent;transition:border-color .3s,background .3s,backdrop-filter .3s}
+nav.sc{border-color:var(--b1);background:rgba(4,5,14,.88);backdrop-filter:blur(18px)}
+.nav-logo{display:flex;align-items:center;gap:9px;font-family:var(--fd);font-size:18px;font-weight:700;color:var(--tx);text-decoration:none;letter-spacing:-.4px}
+.logo-img{width:30px;height:30px;flex-shrink:0;filter:drop-shadow(0 0 8px rgba(124,58,237,.55))}
+.nav-links{display:flex;gap:28px}
+.nav-links a{color:var(--tm);font-size:13.5px;font-weight:500;text-decoration:none;transition:color .15s}
+.nav-links a:hover{color:var(--tx)}
+.nav-r{display:flex;align-items:center;gap:10px}
+.btn-ghost{color:var(--tm);font-size:13px;font-weight:500;text-decoration:none;padding:7px 15px;border-radius:8px;border:1px solid var(--b2);transition:all .17s}
+.btn-ghost:hover{color:var(--tx);background:rgba(255,255,255,.04)}
+.btn-cta{display:inline-flex;align-items:center;gap:6px;background:var(--gr);color:#fff;font-family:var(--fb);font-size:13px;font-weight:600;text-decoration:none;padding:8px 18px;border-radius:9px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s}
+.btn-cta:hover{transform:translateY(-1px);box-shadow:0 6px 24px var(--vg)}
+.hbg{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:4px}
+.hbg span{display:block;width:22px;height:1.5px;background:var(--tm);border-radius:1px;transition:all .25s}
+.mob-nav{display:none;position:fixed;top:62px;left:0;right:0;background:rgba(4,5,14,.97);backdrop-filter:blur(20px);border-bottom:1px solid var(--b1);z-index:99;flex-direction:column;padding:16px 2.5rem 22px;gap:4px}
+.mob-nav.open{display:flex}
+.mob-nav a{color:var(--tm);font-size:15px;font-weight:500;text-decoration:none;padding:10px 0;border-bottom:1px solid var(--b1);transition:color .15s}
+.mob-nav a:last-child{border-bottom:none}
+
+/* ── HERO — intentionally left-heavy, orb right ── */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:90px 2.5rem 5rem;overflow:hidden}
+#orb-canvas{position:absolute;top:0;right:-8%;width:60%;height:100%;z-index:0;pointer-events:none}
+.hero-content{position:relative;z-index:2;max-width:580px}
+
+/* Pill — slightly hand-crafted feel, not perfectly centered */
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:transparent;border:1px solid rgba(167,139,250,.25);padding:6px 14px 6px 8px;border-radius:30px;margin-bottom:32px}
+.badge-inner{background:var(--vd);border:1px solid rgba(124,58,237,.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--vil)}
+.badge-text{font-size:12px;color:var(--tm)}
+.badge-dot{width:5px;height:5px;border-radius:50%;background:var(--gn);animation:glow-dot 2s ease-in-out infinite}
+@keyframes glow-dot{0%,100%{box-shadow:0 0 0 0 rgba(16,185,129,.4)}50%{box-shadow:0 0 0 5px rgba(16,185,129,0)}}
+
+/* Big heading — mix of weights creates "designed" feel */
+.hero-h1{font-family:var(--fd);font-weight:900;font-size:clamp(46px,7vw,88px);line-height:.97;letter-spacing:-3.5px;margin-bottom:10px;color:var(--tx)}
+.hero-h1-sub{font-family:var(--fi);font-style:italic;font-size:clamp(40px,6vw,76px);line-height:1;letter-spacing:-2px;margin-bottom:24px;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-p{font-size:16px;color:var(--tm);line-height:1.75;max-width:440px;margin-bottom:32px}
+
+/* CTA group */
+.hero-btns{display:flex;align-items:center;gap:16px;margin-bottom:48px;flex-wrap:wrap}
+.btn-hero-prim{display:inline-flex;align-items:center;gap:8px;background:var(--gr);color:#fff;font-family:var(--fb);font-size:14px;font-weight:600;text-decoration:none;padding:12px 24px;border-radius:10px;border:none;cursor:pointer;transition:transform .15s,box-shadow .15s;position:relative;overflow:hidden}
+.btn-hero-prim::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.14),transparent);opacity:0;transition:opacity .2s}
+.btn-hero-prim:hover{transform:translateY(-2px);box-shadow:0 10px 32px var(--vg)}
+.btn-hero-prim:hover::before{opacity:1}
+.btn-hero-prim svg{width:15px;height:15px}
+.btn-hero-sec{font-size:13.5px;color:var(--tm);text-decoration:none;display:flex;align-items:center;gap:5px;transition:color .15s}
+.btn-hero-sec:hover{color:var(--tx)}
+.btn-hero-sec::after{content:'→';transition:transform .2s}
+.btn-hero-sec:hover::after{transform:translateX(3px)}
+
+/* Team preview — the distinctive bit */
+.hero-team{display:flex;align-items:center;gap:0;margin-bottom:8px}
+.team-av{width:36px;height:36px;border-radius:50%;border:2px solid var(--bg);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:var(--card)}
+.team-av:nth-child(1){background:linear-gradient(135deg,#7c3aed,#a78bfa);margin-left:0}
+.team-av:nth-child(2){background:linear-gradient(135deg,#0891b2,#06b6d4);margin-left:-10px}
+.team-av:nth-child(3){background:linear-gradient(135deg,#be185d,#f472b6);margin-left:-10px}
+.team-av:nth-child(4){background:linear-gradient(135deg,#b45309,#fbbf24);margin-left:-10px}
+.team-label{font-size:12.5px;color:var(--tm);margin-left:14px}
+.team-label strong{color:var(--tx)}
+
+/* ── SCROLLING TEXT BAND ── */
+.band{border-top:1px solid var(--b1);border-bottom:1px solid var(--b1);overflow:hidden;padding:12px 0;position:relative;z-index:2}
+.band::before,.band::after{content:'';position:absolute;top:0;bottom:0;width:80px;z-index:3;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,var(--bg),transparent)}
+.band::after{right:0;background:linear-gradient(270deg,var(--bg),transparent)}
+.band-track{display:flex;width:max-content;animation:band-scroll 28s linear infinite}
+.band-track:hover{animation-play-state:paused}
+@keyframes band-scroll{to{transform:translateX(-50%)}}
+.band-track span{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--td);padding:0 20px;white-space:nowrap}
+.band-track .sep{color:var(--vil);padding:0 4px;font-size:8px}
+
+/* ── TEAM SECTION — asymmetric, human ── */
+.team-sec{padding:7rem 0 5rem}
+.team-sec-inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+.team-intro{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:end;margin-bottom:64px}
+.team-intro-left .overline{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--vil);margin-bottom:16px}
+.team-intro-left h2{font-family:var(--fd);font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-2px;line-height:1.05;color:var(--tx)}
+.team-intro-left h2 em{font-family:var(--fi);font-style:italic;font-weight:400;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.team-intro-right p{font-size:16px;color:var(--tm);line-height:1.8;margin-bottom:16px}
+.team-intro-right p:last-child{margin-bottom:0}
+
+/* Agent cards — each one intentionally different */
+.agents-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--b1);border:1px solid var(--b1);border-radius:18px;overflow:hidden}
+.agent-card{background:var(--card);padding:28px 24px;position:relative;overflow:hidden;transition:background .25s}
+.agent-card:hover{background:var(--card2)}
+.agent-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;opacity:0;transition:opacity .3s}
+.agent-card:nth-child(1)::after{background:linear-gradient(90deg,#7c3aed,#a78bfa)}
+.agent-card:nth-child(2)::after{background:linear-gradient(90deg,#0891b2,#67e8f9)}
+.agent-card:nth-child(3)::after{background:linear-gradient(90deg,#be185d,#f9a8d4)}
+.agent-card:nth-child(4)::after{background:linear-gradient(90deg,#b45309,#fcd34d)}
+.agent-card:hover::after{opacity:1}
+
+.agent-emoji{font-size:32px;margin-bottom:14px;display:block;line-height:1}
+.agent-name{font-family:var(--fd);font-size:20px;font-weight:700;color:var(--tx);margin-bottom:4px;letter-spacing:-.4px}
+.agent-role{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;margin-bottom:14px}
+.agent-card:nth-child(1) .agent-role{color:#a78bfa}
+.agent-card:nth-child(2) .agent-role{color:#67e8f9}
+.agent-card:nth-child(3) .agent-role{color:#f9a8d4}
+.agent-card:nth-child(4) .agent-role{color:#fcd34d}
+.agent-desc{font-size:13px;color:var(--tm);line-height:1.65;margin-bottom:18px}
+.agent-trait{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;color:var(--td);background:rgba(255,255,255,.04);border:1px solid var(--b1);padding:4px 10px;border-radius:20px;margin-right:5px;margin-bottom:5px}
+
+/* ── STATS — horizontal rule style ── */
+.stats-sec{padding:0 0 6rem}
+.stats-inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--b1)}
+.stat-item{padding:36px 0;border-right:1px solid var(--b1)}
+.stat-item:last-child{border-right:none}
+.stat-item:not(:first-child){padding-left:32px}
+.stat-val{font-family:var(--fd);font-size:40px;font-weight:800;color:var(--tx);line-height:1;letter-spacing:-2px;margin-bottom:6px}
+.stat-val .grad{background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-desc{font-size:13px;color:var(--td);line-height:1.55}
+
+/* ── FEATURES — magazine layout ── */
+.feat-sec{padding:5rem 0}
+.feat-inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+
+/* big feature — full width */
+.feat-hero{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;padding:56px;background:var(--card);border:1px solid var(--b1);border-radius:20px;margin-bottom:16px;position:relative;overflow:hidden}
+.feat-hero::before{content:'';position:absolute;top:-80px;right:-80px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.15),transparent 70%);pointer-events:none}
+.feat-hero-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--vil);margin-bottom:12px}
+.feat-hero-h{font-family:var(--fd);font-size:clamp(26px,3vw,40px);font-weight:800;letter-spacing:-1.5px;color:var(--tx);line-height:1.08;margin-bottom:14px}
+.feat-hero-p{font-size:15px;color:var(--tm);line-height:1.72}
+/* chat demo in feature */
+.chat-demo{background:var(--bg2);border:1px solid var(--b2);border-radius:14px;overflow:hidden}
+.chat-demo-hdr{display:flex;align-items:center;gap:8px;padding:12px 14px;background:var(--sur);border-bottom:1px solid var(--b1)}
+.cd-av{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a78bfa);display:flex;align-items:center;justify-content:center;font-size:12px}
+.cd-name{font-size:12px;font-weight:600;color:var(--tx)}
+.cd-status{font-size:10px;color:var(--gn);display:flex;align-items:center;gap:4px}
+.cd-dot{width:5px;height:5px;border-radius:50%;background:var(--gn)}
+.chat-demo-body{padding:14px;display:flex;flex-direction:column;gap:10px}
+.cd-msg{display:flex;gap:8px;max-width:85%}
+.cd-msg.u{flex-direction:row-reverse;align-self:flex-end}
+.cd-msg-av{width:22px;height:22px;border-radius:50%;flex-shrink:0;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.cd-msg.b .cd-msg-av{background:linear-gradient(135deg,#7c3aed,#a78bfa);color:#fff}
+.cd-msg.u .cd-msg-av{background:var(--sur);color:var(--tm)}
+.cd-bub{font-size:12px;padding:8px 11px;border-radius:10px;line-height:1.5;color:var(--tm)}
+.cd-msg.b .cd-bub{background:var(--sur);border:1px solid var(--b1)}
+.cd-msg.u .cd-bub{background:var(--vd);border:1px solid rgba(124,58,237,.2);color:var(--tx)}
+.cd-typing-row{display:flex;gap:8px;align-items:center}
+.cd-typing{display:flex;gap:4px;padding:9px 12px;background:var(--sur);border:1px solid var(--b1);border-radius:10px}
+.cd-typing span{width:5px;height:5px;border-radius:50%;background:var(--td);animation:tdc 1.3s ease-in-out infinite}
+.cd-typing span:nth-child(2){animation-delay:.15s}
+.cd-typing span:nth-child(3){animation-delay:.3s}
+@keyframes tdc{0%,80%,100%{transform:translateY(0);background:var(--td)}40%{transform:translateY(-4px);background:var(--vil)}}
+
+/* 3-col features */
+.feat-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+/* 2-col features */
+.feat-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+
+.feat-card{background:var(--card);border:1px solid var(--b1);border-radius:16px;padding:26px;transition:border-color .25s,transform .22s;cursor:default;position:relative;overflow:hidden}
+.feat-card:hover{border-color:var(--b2);transform:translateY(-3px)}
+.feat-card-icon{font-size:26px;margin-bottom:14px;display:block}
+.feat-card-title{font-family:var(--fd);font-size:16px;font-weight:700;color:var(--tx);margin-bottom:7px;letter-spacing:-.3px}
+.feat-card-desc{font-size:13px;color:var(--tm);line-height:1.65}
+/* accent bar on hover */
+.feat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gr);transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+.feat-card:hover::before{transform:scaleX(1)}
+
+/* ── HOW IT WORKS — timeline feel ── */
+.how-sec{padding:6rem 0}
+.how-inner{max-width:760px;margin:0 auto;padding:0 2.5rem}
+.how-header{margin-bottom:52px}
+.how-header .overline{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--cyl);margin-bottom:14px}
+.how-header h2{font-family:var(--fd);font-size:clamp(28px,4vw,46px);font-weight:800;letter-spacing:-2px;color:var(--tx)}
+.how-steps{display:flex;flex-direction:column;gap:0;position:relative}
+.how-steps::before{content:'';position:absolute;left:20px;top:48px;bottom:32px;width:1px;background:linear-gradient(180deg,rgba(124,58,237,.5),rgba(6,182,212,.3),transparent)}
+.how-step{display:flex;gap:28px;padding:28px 0;border-bottom:1px solid var(--b1)}
+.how-step:last-child{border-bottom:none}
+.how-step-num{width:40px;height:40px;border-radius:50%;flex-shrink:0;font-family:var(--fd);font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;background:var(--bg);border:1px solid rgba(124,58,237,.4);color:var(--vil);position:relative;z-index:1}
+.how-step-body{flex:1;padding-top:8px}
+.how-step-title{font-family:var(--fd);font-size:18px;font-weight:700;color:var(--tx);margin-bottom:8px;letter-spacing:-.3px}
+.how-step-desc{font-size:14px;color:var(--tm);line-height:1.7}
+.how-step-desc strong{color:var(--tx)}
+.how-step-desc code{font-family:var(--fm);font-size:12px;background:var(--sur);padding:2px 6px;border-radius:4px;color:var(--vil)}
+.how-link{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--vil);text-decoration:none;margin-top:10px;transition:gap .2s}
+.how-link:hover{gap:9px}
+
+/* ── CTA ── */
+.cta-sec{padding:6rem 0;text-align:center;position:relative;overflow:hidden}
+.cta-sec::before{content:'';position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(124,58,237,.09),transparent 70%);top:50%;left:50%;transform:translate(-50%,-50%);pointer-events:none}
+.cta-inner{position:relative;z-index:1;max-width:600px;margin:0 auto;padding:0 2.5rem}
+.cta-h2{font-family:var(--fd);font-size:clamp(32px,5vw,58px);font-weight:900;letter-spacing:-2.5px;color:var(--tx);margin-bottom:16px;line-height:1.02}
+.cta-h2 em{font-family:var(--fi);font-style:italic;font-weight:400;background:var(--gt);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.cta-p{font-size:16px;color:var(--tm);margin-bottom:32px;line-height:1.65}
+
+/* ── FOOTER ── */
+footer{border-top:1px solid var(--b1);padding:4rem 0 2rem}
+.footer-inner{max-width:1160px;margin:0 auto;padding:0 2.5rem}
+.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.footer-logo-wrap{display:flex;align-items:center;gap:8px;font-family:var(--fd);font-size:17px;font-weight:700;color:var(--tx);text-decoration:none;letter-spacing:-.3px;margin-bottom:14px}
+.footer-desc{font-size:13px;color:var(--td);line-height:1.7;max-width:220px}
+.footer-col h4{font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;color:var(--tm);margin-bottom:14px}
+.footer-col a{display:block;font-size:13px;color:var(--td);text-decoration:none;padding:4px 0;transition:color .15s}
+.footer-col a:hover{color:var(--tm)}
+.footer-bot{display:flex;align-items:center;justify-content:space-between;padding-top:18px;border-top:1px solid var(--b1);font-size:12px;color:var(--td)}
+
+/* ── ANIMATIONS ── */
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+[data-a]{opacity:0;transform:translateY(18px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+[data-a].in{opacity:1;transform:translateY(0)}
+[data-a][data-d="1"]{transition-delay:.07s}
+[data-a][data-d="2"]{transition-delay:.14s}
+[data-a][data-d="3"]{transition-delay:.21s}
+[data-a][data-d="4"]{transition-delay:.28s}
+[data-a="fr"]{transform:translateX(-16px)}
+[data-a="fr"].in{transform:translateX(0)}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){
+  .agents-grid{grid-template-columns:repeat(2,1fr)}
+  .feat-grid-3{grid-template-columns:1fr 1fr}
+  .feat-hero{grid-template-columns:1fr;gap:32px}
+  .team-intro{grid-template-columns:1fr;gap:32px}
+  .footer-top{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  nav{padding:0 1.5rem}.nav-links,.nav-r{display:none}.hbg{display:flex}
+  .hero{padding:80px 1.5rem 4rem}
+  #orb-canvas{width:100%;right:0;opacity:.18}
+  .hero-content{max-width:100%}
+  .hero-h1{letter-spacing:-2.5px}
+  .team-sec-inner,.stats-inner,.feat-inner,.how-inner,.footer-inner{padding:0 1.5rem}
+  .agents-grid{grid-template-columns:1fr 1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .feat-grid-3,.feat-grid-2{grid-template-columns:1fr}
+  .feat-hero{padding:28px;gap:24px}
+  .footer-top{grid-template-columns:1fr}
+}
+@media(max-width:480px){
+  .agents-grid{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:1fr 1fr}
+}
+</style>
+</head>
+<body>
+<div id="cur"></div>
+<div id="cur-t"></div>
+<div class="noise"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="index.html" class="nav-logo">
+    <img src="logo.svg" alt="Zeno" class="logo-img"/>
+    Zeno
+  </a>
+  <div class="nav-links">
+    <a href="#team">Meet the team</a>
+    <a href="#features">Features</a>
+    <a href="#how">How it works</a>
+  </div>
+  <div class="nav-r">
+    <a href="app.html" class="btn-ghost">Sign in</a>
+    <a href="app.html" class="btn-cta">
+      Start chatting
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+  </div>
+  <button class="hbg" id="hbg" aria-label="Menu"><span></span><span></span><span></span></button>
+</nav>
+<div class="mob-nav" id="mob-nav">
+  <a href="#team" onclick="closeMob()">Meet the team</a>
+  <a href="#features" onclick="closeMob()">Features</a>
+  <a href="#how" onclick="closeMob()">How it works</a>
+  <a href="app.html">Start chatting →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="orb-canvas"></canvas>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="badge-inner">Orbitly Support</span>
+      <span class="badge-text">Powered by Groq</span>
+      <span class="badge-dot"></span>
+    </div>
+    <h1 class="hero-h1">Support that<br/>actually</h1>
+    <div class="hero-h1-sub">gets it.</div>
+    <p class="hero-p">Meet Maya, Arjun, Priya, and Kai — four AI specialists who know Orbitly inside out. Real answers, not boilerplate. Fast enough to feel instant.</p>
+    <div class="hero-btns">
+      <a href="app.html" class="btn-hero-prim">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        Start a conversation
+      </a>
+      <a href="#team" class="btn-hero-sec">Meet the team</a>
+    </div>
+    <div class="hero-team">
+      <div class="team-av">🧠</div>
+      <div class="team-av">💼</div>
+      <div class="team-av">🌸</div>
+      <div class="team-av">⚡</div>
+      <div class="team-label"><strong>4 AI specialists.</strong> One platform.</div>
+    </div>
+  </div>
+</section>
+
+<!-- BAND -->
+<div class="band">
+  <div class="band-track">
+    <span>Real product knowledge</span><span class="sep">✦</span>
+    <span>Groq LPU · sub-200ms</span><span class="sep">✦</span>
+    <span>Streaming responses</span><span class="sep">✦</span>
+    <span>Full markdown</span><span class="sep">✦</span>
+    <span>Smart suggestions</span><span class="sep">✦</span>
+    <span>Human escalation</span><span class="sep">✦</span>
+    <span>Conversation memory</span><span class="sep">✦</span>
+    <span>Always on</span><span class="sep">✦</span>
+    <span>Real product knowledge</span><span class="sep">✦</span>
+    <span>Groq LPU · sub-200ms</span><span class="sep">✦</span>
+    <span>Streaming responses</span><span class="sep">✦</span>
+    <span>Full markdown</span><span class="sep">✦</span>
+    <span>Smart suggestions</span><span class="sep">✦</span>
+    <span>Human escalation</span><span class="sep">✦</span>
+    <span>Conversation memory</span><span class="sep">✦</span>
+    <span>Always on</span><span class="sep">✦</span>
+  </div>
+</div>
+
+<!-- TEAM -->
+<section class="team-sec" id="team">
+  <div class="team-sec-inner">
+    <div class="team-intro" data-a>
+      <div class="team-intro-left">
+        <div class="overline">The team</div>
+        <h2>Four specialists.<br/><em>One for every situation.</em></h2>
+      </div>
+      <div class="team-intro-right">
+        <p>Most support bots give you one robotic voice for everything. Zeno doesn't. Depending on what you need, you'll talk to a different specialist — each trained differently, each with their own approach.</p>
+        <p>Switch modes anytime. They all know Orbitly's product cold.</p>
+      </div>
+    </div>
+
+    <div class="agents-grid">
+      <!-- Maya -->
+      <div class="agent-card" data-a data-d="1">
+        <span class="agent-emoji">🧠</span>
+        <div class="agent-name">Maya</div>
+        <div class="agent-role">Support Specialist</div>
+        <p class="agent-desc">Calm, precise, and fast. Maya cuts to the solution without the fluff. She's seen every issue before and knows the exact steps to fix it.</p>
+        <span class="agent-trait">📋 Step-by-step</span>
+        <span class="agent-trait">⚡ Direct</span>
+        <span class="agent-trait">🔧 Technical</span>
+      </div>
+      <!-- Arjun -->
+      <div class="agent-card" data-a data-d="2">
+        <span class="agent-emoji">💼</span>
+        <div class="agent-name">Arjun</div>
+        <div class="agent-role">Product Advisor</div>
+        <p class="agent-desc">Warm and genuinely curious. Arjun asks the right questions first. He'll figure out what you actually need before suggesting anything — no pitch, just good advice.</p>
+        <span class="agent-trait">🎯 Discovery first</span>
+        <span class="agent-trait">💡 Value-led</span>
+        <span class="agent-trait">🤝 Honest</span>
+      </div>
+      <!-- Priya -->
+      <div class="agent-card" data-a data-d="3">
+        <span class="agent-emoji">🌸</span>
+        <div class="agent-name">Priya</div>
+        <div class="agent-role">Customer Care</div>
+        <p class="agent-desc">Patient, warm, and never rushes you. Priya listens first. If something went wrong, she acknowledges it. Then she fixes it. Your experience matters to her — not just the ticket.</p>
+        <span class="agent-trait">💙 Empathetic</span>
+        <span class="agent-trait">👂 Listens first</span>
+        <span class="agent-trait">✅ Follows up</span>
+      </div>
+      <!-- Kai -->
+      <div class="agent-card" data-a data-d="4">
+        <span class="agent-emoji">⚡</span>
+        <div class="agent-name">Kai</div>
+        <div class="agent-role">Power User Guide</div>
+        <p class="agent-desc">Enthusiastic and a little nerdy. Kai lives in the product and loves showing people what they're missing. Shortcuts, automations, hidden features — Kai knows them all.</p>
+        <span class="agent-trait">🚀 Power tips</span>
+        <span class="agent-trait">⌨️ Shortcuts</span>
+        <span class="agent-trait">🔗 Integrations</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-sec">
+  <div class="stats-inner">
+    <div class="stats-row">
+      <div class="stat-item" data-a>
+        <div class="stat-val"><span class="grad">&lt;200</span><span style="font-size:24px;color:var(--td);font-weight:500">ms</span></div>
+        <div class="stat-desc">Average first token.<br/>Feels instant.</div>
+      </div>
+      <div class="stat-item" data-a data-d="1">
+        <div class="stat-val"><span class="grad">4</span></div>
+        <div class="stat-desc">Specialists with<br/>distinct personalities.</div>
+      </div>
+      <div class="stat-item" data-a data-d="2">
+        <div class="stat-val"><span class="grad">14k</span><span style="font-size:20px;color:var(--td);font-weight:500">+</span></div>
+        <div class="stat-desc">Orbitly teams<br/>supported today.</div>
+      </div>
+      <div class="stat-item" data-a data-d="3">
+        <div class="stat-val"><span class="grad">24</span><span style="font-size:20px;color:var(--td);font-weight:500">/7</span></div>
+        <div class="stat-desc">Always available.<br/>No waiting.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="feat-sec" id="features">
+  <div class="feat-inner">
+    <!-- Big feature -->
+    <div class="feat-hero" data-a>
+      <div>
+        <div class="feat-hero-label">Signature feature</div>
+        <h3 class="feat-hero-h">Knows Orbitly cold.<br/>Not just trained on docs.</h3>
+        <p class="feat-hero-p">Maya, Arjun, Priya, and Kai have Orbitly's full product knowledge in their system prompt — pricing, every feature, troubleshooting steps, refund policy, integrations, onboarding. They answer from knowledge, not guesswork.</p>
+      </div>
+      <div class="chat-demo">
+        <div class="chat-demo-hdr">
+          <div class="cd-av">🧠</div>
+          <div>
+            <div class="cd-name">Maya · Support</div>
+            <div class="cd-status"><div class="cd-dot"></div>Online</div>
+          </div>
+        </div>
+        <div class="chat-demo-body">
+          <div class="cd-msg u">
+            <div class="cd-msg-av">U</div>
+            <div class="cd-bub">Can I migrate from Jira?</div>
+          </div>
+          <div class="cd-msg b">
+            <div class="cd-msg-av">🧠</div>
+            <div class="cd-bub">Yes — go to <strong style="color:var(--tx)">Settings → Import</strong> and choose Jira XML export. Orbitly maps epics, stories, and sprints automatically. Free on all plans.</div>
+          </div>
+          <div class="cd-typing-row">
+            <div class="cd-msg-av" style="width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,#7c3aed,#a78bfa);font-size:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0">🧠</div>
+            <div class="cd-typing"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3-col -->
+    <div class="feat-grid-3">
+      <div class="feat-card" data-a data-d="1">
+        <span class="feat-card-icon">⚡</span>
+        <div class="feat-card-title">Groq LPU streaming</div>
+        <p class="feat-card-desc">Tokens stream live. Sub-200ms first response. On Groq's Language Processing Unit — faster than any GPU setup.</p>
+      </div>
+      <div class="feat-card" data-a data-d="2">
+        <span class="feat-card-icon">📝</span>
+        <div class="feat-card-title">Full markdown output</div>
+        <p class="feat-card-desc">Code blocks with syntax highlight, tables, headers, lists. Responses look like documentation, not chat logs.</p>
+      </div>
+      <div class="feat-card" data-a data-d="3">
+        <span class="feat-card-icon">💡</span>
+        <div class="feat-card-title">Smart suggestions</div>
+        <p class="feat-card-desc">Context chips update as you type — billing, integrations, sprints, account queries surface before you finish the sentence.</p>
+      </div>
+    </div>
+
+    <div style="height:14px"></div>
+
+    <!-- 2-col -->
+    <div class="feat-grid-2">
+      <div class="feat-card" data-a data-d="1">
+        <span class="feat-card-icon">😌</span>
+        <div class="feat-card-title">Satisfaction + escalation</div>
+        <p class="feat-card-desc">After every few replies, the bot checks if it actually helped. Thumbs-down? A one-click human escalation card appears immediately.</p>
+      </div>
+      <div class="feat-card" data-a data-d="2">
+        <span class="feat-card-icon">💬</span>
+        <div class="feat-card-title">Conversation memory</div>
+        <p class="feat-card-desc">Every conversation saved locally. Search, resume where you left off, export as JSON. Nothing leaves your browser.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-sec" id="how">
+  <div class="how-inner">
+    <div class="how-header" data-a>
+      <div class="overline">Getting started</div>
+      <h2>Running in 3 steps.</h2>
+    </div>
+    <div class="how-steps">
+      <div class="how-step" data-a="fr" data-d="1">
+        <div class="how-step-num">1</div>
+        <div class="how-step-body">
+          <div class="how-step-title">Get a free Groq API key</div>
+          <p class="how-step-desc">Head to <strong>console.groq.com</strong> — free account, no credit card, generous daily limits. Takes 90 seconds.</p>
+          <a href="https://console.groq.com" target="_blank" class="how-link">Get your key →</a>
+        </div>
+      </div>
+      <div class="how-step" data-a="fr" data-d="2">
+        <div class="how-step-num">2</div>
+        <div class="how-step-body">
+          <div class="how-step-title">Add it to Vercel</div>
+          <p class="how-step-desc">Deploy to Vercel, add one environment variable — <code>GROQ_API_KEY</code>. Users never see or need the key. It lives securely server-side.</p>
+        </div>
+      </div>
+      <div class="how-step" data-a="fr" data-d="3">
+        <div class="how-step-num">3</div>
+        <div class="how-step-body">
+          <div class="how-step-title">Share the link</div>
+          <p class="how-step-desc">Your live support platform is ready. No login, no setup, no waiting. Just open the URL and talk to Maya.</p>
+          <a href="app.html" class="how-link">Open the app →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-sec">
+  <div class="cta-inner" data-a>
+    <h2 class="cta-h2">Ready to meet<br/><em>the team?</em></h2>
+    <p class="cta-p">Maya's already online. So are Arjun, Priya, and Kai. Pick a mode and ask anything.</p>
+    <a href="app.html" class="btn-hero-prim" style="display:inline-flex;font-size:15px;padding:13px 28px">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      Start with Maya
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="footer-logo-wrap">
+          <img src="logo.svg" alt="Zeno" style="width:28px;height:28px;filter:drop-shadow(0 0 7px rgba(124,58,237,.5))"/>
+          Zeno
+        </a>
+        <p class="footer-desc">Orbitly's AI support platform. Four specialists. One place. Always on.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Product</h4>
+        <a href="#team">Meet the team</a>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="app.html">Open app</a>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <a href="mailto:support@orbitly.io">support@orbitly.io</a>
+        <a href="mailto:billing@orbitly.io">billing@orbitly.io</a>
+        <a href="mailto:enterprise@orbitly.io">enterprise@orbitly.io</a>
+      </div>
+      <div class="footer-col">
+        <h4>Built with</h4>
+        <a href="https://console.groq.com" target="_blank">Groq LPU</a>
+        <a href="https://vercel.com" target="_blank">Vercel Edge</a>
+        <a href="https://threejs.org" target="_blank">Three.js</a>
+      </div>
+    </div>
+    <div class="footer-bot">
+      <span>© 2026 Orbitly — Zeno Support Intelligence</span>
+      <span>Serverless · MIT License</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* CURSOR */
+(function(){
+  const d=document.getElementById('cur'),t=document.getElementById('cur-t');
+  if(!d||!t||window.innerWidth<=768)return;
+  let mx=0,my=0,tx=0,ty=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY},{passive:true});
+  (function loop(){tx+=(mx-tx)*.18;ty+=(my-ty)*.18;d.style.transform='translate('+mx+'px,'+my+'px)';t.style.transform='translate('+tx+'px,'+ty+'px)';requestAnimationFrame(loop)})();
+})();
+
+/* NAV */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>20),{passive:true});
+document.getElementById('hbg').addEventListener('click',()=>document.getElementById('mob-nav').classList.toggle('open'));
+function closeMob(){document.getElementById('mob-nav').classList.remove('open')}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const el=document.querySelector(a.getAttribute('href'));
+  if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+}));
+
+/* AOS */
+(function(){
+  const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.1});
+  document.querySelectorAll('[data-a]').forEach(el=>io.observe(el));
+})();
+
+/* CARD TILT */
+document.querySelectorAll('.agent-card,.feat-card').forEach(c=>{
+  c.addEventListener('mousemove',e=>{
+    const r=c.getBoundingClientRect();
+    c.style.transform='translateY(-3px) rotateX('+(((e.clientY-r.top)/r.height-.5)*-6)+'deg) rotateY('+(((e.clientX-r.left)/r.width-.5)*6)+'deg)';
+    c.style.transition='transform .08s';
+  });
+  c.addEventListener('mouseleave',()=>{c.style.transform='';c.style.transition='transform .5s var(--ease),border-color .25s,background .25s';});
+});
+
+/* THREE.JS ORB */
+(function(){
+  const canvas=document.getElementById('orb-canvas');
+  if(!canvas||typeof THREE==='undefined')return;
+  const W=()=>canvas.parentElement.clientWidth,H=()=>canvas.parentElement.clientHeight;
+  const renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setClearColor(0,0);renderer.setSize(W(),H());
+  const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(55,W()/H(),.1,100);
+  camera.position.set(0,0,5);
+  const N=88,pos=[];
+  const ng=new THREE.SphereGeometry(.034,8,8),nm=new THREE.MeshBasicMaterial({color:0xa78bfa});
+  const nodes=new THREE.InstancedMesh(ng,nm,N),dummy=new THREE.Object3D();
+  for(let i=0;i<N;i++){
+    const phi=Math.acos(1-2*(i+.5)/N),theta=Math.PI*(1+Math.sqrt(5))*i;
+    const r=1.72+(Math.random()-.5)*.65,x=r*Math.sin(phi)*Math.cos(theta),y=r*Math.sin(phi)*Math.sin(theta),z=r*Math.cos(phi);
+    pos.push(new THREE.Vector3(x,y,z));dummy.position.set(x,y,z);dummy.updateMatrix();nodes.setMatrixAt(i,dummy.matrix);
+  }
+  nodes.instanceMatrix.needsUpdate=true;
+  const ev=[],ec=[];
+  for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+    const d=pos[i].distanceTo(pos[j]);
+    if(d<.95){ev.push(pos[i].x,pos[i].y,pos[i].z,pos[j].x,pos[j].y,pos[j].z);const t=1-d/.95,ri=.49+t*(0.02-.49),gi=.23+t*(.71-.23),bi=.93+t*(.83-.93);ec.push(ri,gi,bi,ri,gi,bi);}
+  }
+  const eg=new THREE.BufferGeometry();
+  eg.setAttribute('position',new THREE.Float32BufferAttribute(ev,3));
+  eg.setAttribute('color',new THREE.Float32BufferAttribute(ec,3));
+  const em=new THREE.LineBasicMaterial({vertexColors:true,transparent:true,opacity:.2});
+  const wires=new THREE.Mesh(new THREE.SphereGeometry(1.74,28,18),new THREE.MeshBasicMaterial({color:0x7c3aed,wireframe:true,transparent:true,opacity:.025}));
+  const inner=new THREE.Mesh(new THREE.SphereGeometry(.56,32,32),new THREE.MeshBasicMaterial({color:0x070919,transparent:true,opacity:.94}));
+  const ico=new THREE.Mesh(new THREE.IcosahedronGeometry(.46,1),new THREE.MeshBasicMaterial({color:0x06b6d4,wireframe:true,transparent:true,opacity:.13}));
+  const ring=new THREE.Mesh(new THREE.TorusGeometry(2.05,.005,8,80),new THREE.MeshBasicMaterial({color:0x7c3aed,transparent:true,opacity:.11}));
+  ring.rotation.x=Math.PI/2.4;
+  const grp=new THREE.Group();
+  [nodes,new THREE.LineSegments(eg,em),wires,inner,ico,ring].forEach(o=>grp.add(o));
+  scene.add(grp);
+  let smx=0,smy=0,tmx=0,tmy=0;
+  document.addEventListener('mousemove',e=>{smx=(e.clientX/innerWidth-.5)*2;smy=-(e.clientY/innerHeight-.5)*2},{passive:true});
+  window.addEventListener('resize',()=>{renderer.setSize(W(),H());camera.aspect=W()/H();camera.updateProjectionMatrix()});
+  let t=0;
+  (function loop(){
+    requestAnimationFrame(loop);t+=.007;
+    tmx+=(smx-tmx)*.04;tmy+=(smy-tmy)*.04;
+    grp.rotation.y=t*.14+tmx*.12;grp.rotation.x=Math.sin(t*.1)*.08+tmy*.07;
+    ico.rotation.y=-t*.26;ico.rotation.x=t*.17;ring.rotation.z=t*.05;
+    nm.color.setHSL(.72+.04*Math.sin(t),.88,.46+.1*Math.sin(t*.8));
+    em.opacity=.14+.08*Math.sin(t*.9);
+    renderer.render(scene,camera);
+  })();
+})();
+</script>
+</body>
+</html>
